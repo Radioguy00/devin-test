@@ -1,4 +1,4 @@
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 PAGE = """<!DOCTYPE html>
 <html>
@@ -48,6 +48,6 @@ class HelloHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = HTTPServer(("0.0.0.0", 8000), HelloHandler)
+    server = ThreadingHTTPServer(("0.0.0.0", 8000), HelloHandler)
     print("Serving on http://localhost:8000")
     server.serve_forever()
